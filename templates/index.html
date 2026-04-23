@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+body{background:#0d0d0d;color:white;font-family:Arial}
+#chat{height:80vh;overflow:auto}
+.msg{margin:10px;padding:10px;border-radius:10px}
+.user{background:#0ff;color:black}
+.bot{background:#333}
+</style>
+</head>
+<body>
+<div id="chat"></div>
+<input id="input"><button onclick="send()">Send</button>
+<script>
+async function send(){
+let t=input.value;
+add(t,"user");
+let r=await fetch("/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:t})});
+let d=await r.json();
+add(d.response+" (score:"+d.score+")","bot");
+}
+function add(t,c){
+let d=document.createElement("div");
+d.className="msg "+c;
+d.innerText=t;
+chat.appendChild(d);
+}
+</script>
+</body>
+</html>
